@@ -1,0 +1,62 @@
+# Ignore everything by default.
+*
+
+# Keep repository control files.
+!/.gitignore
+!**/.gitignore
+
+# Root Oh My OpenCode configuration.
+!/oh-my-opencode.json
+!/oh-my-opencode.simple.json
+!/oh-my-opencode.fully-armed.json
+
+# Custom agents.
+!/agents/
+!/agents/web-search.md
+!/agents/web-search-modules/
+!/agents/web-search-modules/**
+
+# Safe profile configuration only.
+!/profiles/
+!/profiles/default/
+!/profiles/default/**
+!/profiles/ws/
+!/profiles/ws/.gitignore
+!/profiles/ws/ocx.jsonc
+!/profiles/ws/opencode.jsonc
+!/profiles/ws/agents/
+!/profiles/ws/agents/**
+!/profiles/ws/commands/
+!/profiles/ws/commands/**
+!/profiles/ws/plugins/
+!/profiles/ws/plugins/**
+!/profiles/ws/skills/
+!/profiles/ws/skills/**
+!/profiles/ws/tools/
+!/profiles/ws/tools/**
+
+# Project skills used by Oh My OpenCode.
+!/skills/
+!/skills/evomap.skill
+!/skills/evomap/
+!/skills/evomap/**
+!/skills/iterative-spec-builder.skill
+!/skills/iterative-spec-builder/
+!/skills/iterative-spec-builder/**
+!/skills/opencode-configurator/
+!/skills/opencode-configurator/**
+!/skills/skill-creator/
+!/skills/skill-creator/**
+
+# Explicitly exclude local-only and generated content.
+.DS_Store
+**/.DS_Store
+**/node_modules/
+**/bun.lock
+**/package.json
+**/antigravity-accounts.json
+**/antigravity-signature-cache.json
+**/antigravity-logs/
+**/antigravity-accounts.json.*.tmp
+**/.ocx/
+/skills/skill-creator.backup-20260312-165723/
