@@ -1,0 +1,41 @@
+{
+  "skill_name": "iterative-spec-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我现在在做一个内部工具，想加一个‘客户跟进记录’模块。我现在只有一句话需求：销售可以记录每次跟进的时间、沟通方式、结果和下一步计划。请不要直接写大而全 PRD，帮我一步步补成可执行的 SPEC。",
+      "expected_output": "The skill should avoid one-shot overgeneration, produce an initial high-level structure, and ask only a small number of clarifying questions before converging toward a structured SPEC.",
+      "files": [],
+      "expectations": [
+        "The response treats the input as an iterative spec-building task rather than implementation work.",
+        "The response provides a first-pass structure such as module boundary, core flow, or key fields.",
+        "The response asks no more than 2-3 clarifying questions in the first round.",
+        "The questions focus on requirement-critical gaps such as roles, fields, flow, constraints, or non-goals."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "继续完善这个需求文档。我已经有一个草稿：\n\n# SPEC: 文章审核后台\n## 1. 需求与边界\n- 目标：运营审核用户提交的文章并决定是否发布\n- 不做：不做自动内容生成\n## 2. 模块结构\n- 页面：审核列表页、审核详情页\n\n现在还缺字段、异常边界、验收标准。请基于现有内容继续补，不要整份推翻重写。",
+      "expected_output": "The skill should preserve the existing draft, extend only the missing sections, and ask targeted questions if necessary instead of rewriting the entire document.",
+      "files": [],
+      "expectations": [
+        "The response explicitly continues from the existing draft instead of restarting from scratch.",
+        "The response preserves confirmed goals and non-goals from the provided spec.",
+        "The response focuses on missing items such as fields, edge cases, and acceptance criteria.",
+        "The response avoids unrelated expansion into implementation code or excessive PRD-style filler."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "帮我把这个功能想法整理成 AI 友好的 spec，后面我要继续交给其他 agent 做计划和实现：一个订阅系统，用户可以切换月付/年付，查看当前套餐，到期后自动降级免费版。需要把前后端约束、边界情况、验收标准说清楚。",
+      "expected_output": "The skill should produce or converge toward a modular spec that is explicit about plan types, state transitions, downgrade behavior, constraints, edge cases, and testable acceptance criteria.",
+      "files": [],
+      "expectations": [
+        "The response identifies core flows such as plan switch, current subscription display, and expiry downgrade.",
+        "The response covers lower-level or frontend-backend constraints separately from user-facing behavior.",
+        "The response includes or moves toward explicit edge cases such as renewal timing, payment failure, or repeated actions.",
+        "The final or evolving structure is suitable for downstream AI planning or implementation."
+      ]
+    }
+  ]
+}
