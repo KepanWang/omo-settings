@@ -52,6 +52,8 @@
 .DS_Store
 **/.DS_Store
 **/node_modules/
+**/__pycache__/
+**/*.pyc
 **/bun.lock
 **/package.json
 **/antigravity-accounts.json
